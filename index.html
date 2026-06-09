@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国出張 中国語（普通話）フレーズ &amp; ロールプレイ</title>
+<style>
+  :root{
+    --blue:#0a6cb0;
+    --blue-d:#084c7c;
+    --aqua:#14b8c4;
+    --bg:#f0f7fb;
+    --card:#ffffff;
+    --ink:#1a2b3a;
+    --sub:#5b7488;
+    --line:#dbe8f1;
+    --ok:#1aa179;
+    --warn:#e08a1e;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Microsoft YaHei","PingFang SC","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;
+    background:linear-gradient(180deg,#e3f1fa 0%,var(--bg) 220px);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  header{
+    background:linear-gradient(120deg,var(--blue-d),var(--blue) 55%,var(--aqua));
+    color:#fff;
+    padding:22px 18px 18px;
+    box-shadow:0 4px 14px rgba(8,76,124,.25);
+  }
+  header h1{margin:0;font-size:20px;letter-spacing:.5px;}
+  header p{margin:6px 0 0;font-size:13px;opacity:.92;}
+  .wrap{max-width:880px;margin:0 auto;padding:16px;}
+  .tabs{display:flex;gap:8px;margin:16px 0 18px;flex-wrap:wrap;}
+  .tab{
+    flex:1;min-width:120px;
+    padding:11px 10px;border:none;border-radius:12px;cursor:pointer;
+    background:#fff;color:var(--blue-d);font-weight:700;font-size:14px;
+    box-shadow:0 2px 6px rgba(8,76,124,.10);transition:.15s;
+  }
+  .tab.active{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(10,108,176,.35);}
+  .panel{display:none;}
+  .panel.active{display:block;animation:fade .25s;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  /* phrase cards */
+  .cat{font-size:13px;font-weight:700;color:var(--blue-d);margin:18px 4px 8px;letter-spacing:.4px;
+       border-left:4px solid var(--aqua);padding-left:8px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:13px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;
+    box-shadow:0 1px 4px rgba(8,76,124,.06);cursor:pointer;transition:.12s;
+  }
+  .card:hover{border-color:var(--aqua);transform:translateY(-1px);box-shadow:0 4px 12px rgba(8,76,124,.12);}
+  .card:active{transform:scale(.99);}
+  .num{
+    flex:0 0 30px;height:30px;border-radius:50%;background:var(--bg);color:var(--blue);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;
+  }
+  .body{flex:1;min-width:0;}
+  .hanzi{font-size:20px;font-weight:700;color:var(--ink);}
+  .pinyin{font-size:14px;color:var(--blue);margin-top:1px;}
+  .jp{font-size:13px;color:var(--sub);margin-top:2px;}
+  .play{
+    flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--blue),var(--aqua));color:#fff;font-size:18px;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(10,108,176,.35);
+    transition:.12s;
+  }
+  .play:hover{transform:scale(1.08);}
+  .play.speaking{animation:pulse .8s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(20,184,196,.5);}50%{box-shadow:0 0 0 8px rgba(20,184,196,0);}}
+
+  /* roleplay */
+  .scene-pick{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+  .scene-btn{
+    text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;
+    cursor:pointer;font-size:15px;font-weight:700;color:var(--blue-d);transition:.12s;
+    box-shadow:0 1px 4px rgba(8,76,124,.06);
+  }
+  .scene-btn:hover{border-color:var(--aqua);transform:translateY(-1px);}
+  .scene-btn small{display:block;font-weight:400;color:var(--sub);font-size:12px;margin-top:3px;}
+  .chat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:200px;}
+  .bubble{margin-bottom:12px;display:flex;gap:8px;animation:fade .25s;}
+  .bubble.me{flex-direction:row-reverse;}
+  .avatar{flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;}
+  .av-host{background:#fde9d2;}
+  .av-me{background:#d2ecfd;}
+  .msg{max-width:78%;padding:9px 12px;border-radius:14px;font-size:15px;position:relative;}
+  .host .msg{background:#fff4e8;border:1px solid #f3dcc0;border-top-left-radius:4px;}
+  .me .msg{background:#e7f3fd;border:1px solid #c9e3f7;border-top-right-radius:4px;}
+  .msg .mp{font-size:12px;color:var(--blue);margin-top:3px;}
+  .msg .mj{font-size:12px;color:var(--sub);margin-top:2px;}
+  .msg .spk{position:absolute;top:6px;cursor:pointer;font-size:14px;opacity:.6;}
+  .host .msg .spk{right:-22px;}
+  .me .msg .spk{left:-22px;}
+  .controls{margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+  .choice{
+    background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;text-align:left;
+    cursor:pointer;transition:.12s;font-size:15px;
+  }
+  .choice:hover{border-color:var(--blue);background:#f3faff;}
+  .choice .cp{font-size:12px;color:var(--blue);}
+  .choice .cj{font-size:12px;color:var(--sub);}
+  .prompt-q{font-size:13px;color:var(--sub);text-align:center;margin:4px 0 2px;}
+  .bar{display:flex;gap:8px;margin-top:10px;}
+  .ghost{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;
+          font-weight:700;color:var(--blue-d);font-size:13px;}
+  .ghost:hover{border-color:var(--aqua);}
+  .done{text-align:center;padding:20px;color:var(--ok);font-weight:700;}
+  .tip{background:#fffaf0;border:1px solid #f3e3c4;border-radius:12px;padding:12px 14px;font-size:13px;color:#7a5a1e;margin-bottom:14px;}
+  .voicewarn{background:#fff0f0;border:1px solid #f3c4c4;color:#a33;border-radius:10px;padding:10px;font-size:12px;margin-bottom:12px;display:none;}
+  /* translate */
+  .transdivider{margin:26px 0 12px;text-align:center;font-weight:700;color:var(--blue-d);font-size:15px;
+                position:relative;padding-top:18px;border-top:2px dashed var(--line);}
+  .tbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 1px 4px rgba(8,76,124,.06);}
+  #jaInput,#zhInput{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:16px;
+           font-family:inherit;resize:vertical;color:var(--ink);}
+  #jaInput:focus,#zhInput:focus{outline:none;border-color:var(--aqua);}
+  .tbar{display:flex;gap:8px;margin-top:10px;}
+  .micbtn{flex:0 0 auto;background:#fff;border:1.5px solid var(--blue);color:var(--blue-d);
+          border-radius:10px;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer;transition:.12s;}
+  .micbtn:hover{background:#f3faff;}
+  .micbtn.recording{background:#ffe9e9;border-color:#e05a5a;color:#c0392b;animation:pulse .9s infinite;}
+  .micstatus{font-size:12px;color:var(--sub);margin-top:8px;min-height:16px;text-align:center;}
+  .micstatus.err{color:#c0392b;}
+  .tbtn{flex:1;background:linear-gradient(135deg,var(--blue),var(--aqua));color:#fff;border:none;
+        border-radius:10px;padding:12px;font-weight:700;font-size:15px;cursor:pointer;transition:.12s;}
+  .tbtn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(10,108,176,.3);}
+  .tbtn:disabled{opacity:.6;cursor:wait;}
+  .resultcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;
+              margin-top:14px;box-shadow:0 2px 8px rgba(8,76,124,.10);animation:fade .25s;}
+  .resultcard .r-hanzi{font-size:24px;font-weight:700;color:var(--ink);}
+  .resultcard .r-pinyin{font-size:15px;color:var(--blue);margin-top:4px;}
+  .resultcard .r-foot{display:flex;align-items:center;gap:10px;margin-top:12px;}
+  .resultcard .r-src{font-size:12px;color:var(--sub);flex:1;}
+  .loadingmsg{text-align:center;color:var(--sub);padding:16px;font-size:14px;}
+  .errmsg{background:#fff0f0;border:1px solid #f3c4c4;color:#a33;border-radius:12px;padding:12px;margin-top:14px;font-size:13px;}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;}
+  .qchip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px 13px;font-size:13px;
+         cursor:pointer;color:var(--blue-d);transition:.12s;}
+  .qchip:hover{border-color:var(--aqua);background:#f3faff;}
+  footer{text-align:center;color:var(--sub);font-size:11px;padding:20px;}
+  .rate{display:flex;align-items:center;gap:8px;justify-content:center;margin:6px 0 14px;font-size:12px;color:var(--sub);}
+  .rate input{width:140px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌊 中国出張 中国語（普通話）フレーズ &amp; ロールプレイ</h1>
+  <p>Alliance for the Blue ／ 工場訪問・自己紹介用　（中国普通話・簡体字／クリックで発音再生）</p>
+</header>
+
+<div class="wrap">
+  <div id="voicewarn" class="voicewarn"></div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="list">📖 単語・フレーズ20</button>
+    <button class="tab" data-tab="play">🎭 ロールプレイ</button>
+    <button class="tab" data-tab="trans">🌐 日本語→翻訳</button>
+  </div>
+
+  <div class="rate">
+    再生スピード
+    <input id="rate" type="range" min="0.6" max="1.1" step="0.05" value="0.85">
+    <span id="rateVal">0.85x</span>
+  </div>
+
+  <!-- ===== LIST PANEL ===== -->
+  <div id="list" class="panel active">
+    <div class="tip">💡 カードをタップ／クリックすると発音が流れます。🔊ボタンでもう一度。中国の標準語（普通話）で再生します。</div>
+    <div id="phraseList"></div>
+  </div>
+
+  <!-- ===== ROLEPLAY PANEL ===== -->
+  <div id="play" class="panel">
+    <div id="sceneSelect">
+      <div class="tip">🎭 場面を選んでロールプレイを始めましょう。相手（中国側ホスト）のセリフが流れ、あなたが返すフレーズを選びます。</div>
+      <div class="scene-pick" id="scenePick"></div>
+    </div>
+    <div id="sceneRun" style="display:none;">
+      <div class="chat" id="chat"></div>
+      <div class="controls" id="controls"></div>
+      <div class="bar">
+        <button class="ghost" id="restartScene">↩ 場面をやり直す</button>
+        <button class="ghost" id="backScenes">≡ 場面選択へ戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TRANSLATE PANEL ===== -->
+  <div id="trans" class="panel">
+    <div class="tip">🌐 日本語を入力（または🎤音声入力）して「翻訳する」を押すと、中国語（簡体字・普通話）に翻訳し、ピンインを表示して発音します。<br>※音声入力・翻訳にはインターネット接続が必要です。機械翻訳のため、重要な場面では単語・フレーズ20も合わせてご確認ください。</div>
+    <div class="tbox">
+      <textarea id="jaInput" placeholder="例：トイレはどこですか？ / 御社の取り組みに感銘を受けました。" rows="3"></textarea>
+      <div class="tbar">
+        <button id="micBtn" class="micbtn" type="button">🎤 音声入力</button>
+        <button id="transBtn" class="tbtn">翻訳する 🔄</button>
+        <button id="transClear" class="ghost" style="flex:0 0 auto;">クリア</button>
+      </div>
+      <div id="micStatus" class="micstatus"></div>
+    </div>
+    <div id="transResult"></div>
+    <div class="cat" style="margin-top:18px;">よく使う例（タップで入力）</div>
+    <div id="quickJa" class="quick"></div>
+
+    <!-- 中国語 → 日本語（完全に独立したブロック） -->
+    <div class="transdivider">🇨🇳 中国語 → 🇯🇵 日本語</div>
+    <div class="tip">🌐 中国語（普通話）を入力（または🎤で相手の中国語を録音）して「翻訳する」を押すと、日本語に訳します。相手の言葉の理解にお使いください。</div>
+    <div class="tbox">
+      <textarea id="zhInput" placeholder="例：请问洗手间在哪里？ / 聞き取れた中国語を入力" rows="3"></textarea>
+      <div class="tbar">
+        <button id="micBtnZh" class="micbtn" type="button">🎤 音声入力（中国語）</button>
+        <button id="transBtnZh" class="tbtn">翻訳する 🔄</button>
+        <button id="transClearZh" class="ghost" style="flex:0 0 auto;">クリア</button>
+      </div>
+      <div id="micStatusZh" class="micstatus"></div>
+    </div>
+    <div id="transResultZh"></div>
+    <div class="cat" style="margin-top:18px;">よく聞くフレーズ（タップで入力）</div>
+    <div id="quickZh" class="quick"></div>
+  </div>
+</div>
+
+<footer>Alliance for the Blue 中国出張サポート / 音声はお使いの端末の中国語(中国)音声を使用します</footer>
+
+<!-- ピンイン生成ライブラリ -->
+<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
+<!-- 繁体字→簡体字（中国大陸）変換ライブラリ -->
+<script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
+<script>
+/* ====================== DATA ====================== */
+const PHRASES = [
+  // あいさつ・自己紹介（中級）
+  {c:"あいさつ・自己紹介（中級）", h:"久仰大名，今天终于有机会见面。", p:"Jiǔ yǎng dà míng, jīn tiān zhōng yú yǒu jī huì jiàn miàn.", j:"お名前はかねがね伺っておりました。本日ようやくお会いできました。"},
+  {c:"あいさつ・自己紹介（中級）", h:"感谢您在百忙之中抽空接待我们。", p:"Gǎn xiè nín zài bǎi máng zhī zhōng chōu kòng jiē dài wǒ men.", j:"ご多忙の中、お時間を割いてお迎えいただき感謝します。"},
+  {c:"あいさつ・自己紹介（中級）", h:"容我自我介绍，我负责本会的整体运营。", p:"Róng wǒ zì wǒ jiè shào, wǒ fù zé běn huì de zhěng tǐ yùn yíng.", j:"自己紹介させてください。当団体の運営全般を担当しております。"},
+  {c:"あいさつ・自己紹介（中級）", h:"这是我的名片，往后也请多多关照。", p:"Zhè shì wǒ de míng piàn, wǎng hòu yě qǐng duō duō guān zhào.", j:"こちらが名刺です。今後ともどうぞよろしくお願いいたします。"},
+  {c:"あいさつ・自己紹介（中級）", h:"久闻贵公司在环保方面的努力。", p:"Jiǔ wén guì gōng sī zài huán bǎo fāng miàn de nǔ lì.", j:"御社の環境保全への取り組みは、かねてより伺っておりました。"},
+  {c:"あいさつ・自己紹介（中級）", h:"今天能来访，我感到非常荣幸。", p:"Jīn tiān néng lái fǎng, wǒ gǎn dào fēi cháng róng xìng.", j:"本日お伺いでき、大変光栄に存じます。"},
+
+  // 団体紹介 Alliance for the Blue
+  {c:"団体の紹介", h:"我是 Alliance for the Blue 的代表。", p:"Wǒ shì Alliance for the Blue de dài biǎo.", j:"私はAlliance for the Blueの代表です。"},
+  {c:"団体の紹介", h:"我们是一个一般社团法人。", p:"Wǒ men shì yí ge yì bān shè tuán fǎ rén.", j:"私たちは一般社団法人です。"},
+  {c:"団体の紹介", h:"我们致力于保护海洋环境。", p:"Wǒ men zhì lì yú bǎo hù hǎi yáng huán jìng.", j:"私たちは海洋環境の保護に取り組んでいます。"},
+  {c:"団体の紹介", h:"我们的目标是减少海洋塑料垃圾。", p:"Wǒ men de mù biāo shì jiǎn shǎo hǎi yáng sù liào lā jī.", j:"私たちの目標は海洋プラスチックごみを減らすことです。"},
+  {c:"団体の紹介", h:"我们与企业携手合作。", p:"Wǒ men yǔ qǐ yè xié shǒu hé zuò.", j:"私たちは企業と連携して取り組んでいます。"},
+  {c:"団体の紹介", h:"这对可持续发展非常重要。", p:"Zhè duì kě chí xù fā zhǎn fēi cháng zhòng yào.", j:"これは持続可能な発展にとても重要です。"},
+  {c:"団体の紹介", h:"我们也推动循环经济。", p:"Wǒ men yě tuī dòng xún huán jīng jì.", j:"私たちは循環型経済も推進しています。"},
+  {c:"団体の紹介", h:"我们主要针对海洋废弃物进行调查与行动。", p:"Wǒ men zhǔ yào zhēn duì hǎi yáng fèi qì wù jìn xíng diào chá yǔ xíng dòng.", j:"私たちは主に海洋廃棄物の調査と対策に取り組んでいます。"},
+  {c:"団体の紹介", h:"我们希望把日本和中国的经验结合起来。", p:"Wǒ men xī wàng bǎ Rìběn hé Zhōngguó de jīng yàn jié hé qǐ lái.", j:"日本と中国の経験を結びつけたいと考えています。"},
+  {c:"団体の紹介", h:"光靠一个组织是不够的，需要大家共同参与。", p:"Guāng kào yí ge zǔ zhī shì bú gòu de, xū yào dà jiā gòng tóng cān yù.", j:"一団体だけでは不十分で、皆さんの参加が必要です。"},
+  {c:"団体の紹介", h:"我们也很重视与当地社区的合作。", p:"Wǒ men yě hěn zhòng shì yǔ dāng dì shè qū de hé zuò.", j:"地域社会との連携も重視しています。"},
+
+  // 工場訪問・意見交換
+  {c:"工場訪問・意見交換", h:"今天谢谢您的接待。", p:"Jīn tiān xiè xie nín de jiē dài.", j:"本日はお迎えいただきありがとうございます。"},
+  {c:"工場訪問・意見交換", h:"我很期待参观贵公司的工厂。", p:"Wǒ hěn qī dài cān guān guì gōng sī de gōng chǎng.", j:"御社の工場を見学できるのを楽しみにしています。"},
+  {c:"工場訪問・意見交換", h:"请问，这个流程是怎么运作的？", p:"Qǐng wèn, zhè ge liú chéng shì zěn me yùn zuò de?", j:"この工程はどのように動いているのか、お尋ねしてもよいですか？"},
+  {c:"工場訪問・意見交換", h:"可以请您更详细地说明一下吗？", p:"Kě yǐ qǐng nín gèng xiáng xì de shuō míng yí xià ma?", j:"もう少し詳しくご説明いただけますか？"},
+  {c:"工場訪問・意見交換", h:"这个部分让我印象特别深刻。", p:"Zhè ge bù fèn ràng wǒ yìn xiàng tè bié shēn kè.", j:"この点が特に印象に残りました。"},
+  {c:"工場訪問・意見交換", h:"在处理塑料废料方面，你们遇到哪些挑战？", p:"Zài chǔ lǐ sù liào fèi liào fāng miàn, nǐ men yù dào nǎ xiē tiǎo zhàn?", j:"プラスチック廃棄物の処理で、どんな課題に直面していますか？"},
+  {c:"工場訪問・意見交換", h:"如果方便的话，能否分享一些具体的数据？", p:"Rú guǒ fāng biàn de huà, néng fǒu fēn xiǎng yì xiē jù tǐ de shù jù?", j:"差し支えなければ、具体的なデータを共有いただけますか？"},
+  {c:"工場訪問・意見交換", h:"贵公司的做法非常值得我们参考。", p:"Guì gōng sī de zuò fǎ fēi cháng zhí dé wǒ men cān kǎo.", j:"御社のやり方は私たちにとって大いに参考になります。"},
+  {c:"工場訪問・意見交換", h:"我想确认一下我的理解是否正确。", p:"Wǒ xiǎng què rèn yí xià wǒ de lǐ jiě shì fǒu zhèng què.", j:"私の理解が正しいか、確認させてください。"},
+  {c:"工場訪問・意見交換", h:"原来如此，我明白了。", p:"Yuán lái rú cǐ, wǒ míng bai le.", j:"なるほど、よく分かりました。"},
+  {c:"工場訪問・意見交換", h:"真令人佩服！", p:"Zhēn lìng rén pèi fú!", j:"本当に感心しました！"},
+
+  // 議論・専門トピック
+  {c:"議論・専門トピック", h:"在减少一次性塑料方面，我们还有很长的路要走。", p:"Zài jiǎn shǎo yí cì xìng sù liào fāng miàn, wǒ men hái yǒu hěn cháng de lù yào zǒu.", j:"使い捨てプラスチックの削減には、まだ長い道のりがあります。"},
+  {c:"議論・専門トピック", h:"我认为政府、企业和民间都该扮演各自的角色。", p:"Wǒ rèn wéi zhèng fǔ, qǐ yè hé mín jiān dōu gāi bàn yǎn gè zì de jué sè.", j:"政府・企業・民間が、それぞれの役割を果たすべきだと思います。"},
+  {c:"議論・専門トピック", h:"提高回收率是当前最重要的课题之一。", p:"Tí gāo huí shōu lǜ shì dāng qián zuì zhòng yào de kè tí zhī yī.", j:"リサイクル率の向上は、当面の最重要課題の一つです。"},
+  {c:"議論・専門トピック", h:"我们可以互相交换彼此的经验和技术。", p:"Wǒ men kě yǐ hù xiāng jiāo huàn bǐ cǐ de jīng yàn hé jì shù.", j:"互いの経験や技術を交換し合えればと思います。"},
+  {c:"議論・専門トピック", h:"消费者的意识改变也同样关键。", p:"Xiāo fèi zhě de yì shí gǎi biàn yě tóng yàng guān jiàn.", j:"消費者の意識改革も同様に重要です。"},
+
+  // 締め・今後
+  {c:"締め・今後", h:"希望未来能有合作的机会。", p:"Xī wàng wèi lái néng yǒu hé zuò de jī huì.", j:"今後ぜひ協力の機会があればと思います。"},
+  {c:"締め・今後", h:"今天的交流让我获益良多。", p:"Jīn tiān de jiāo liú ràng wǒ huò yì liáng duō.", j:"本日の交流から、多くを得ることができました。"},
+  {c:"締め・今後", h:"期待日后能进一步深化合作。", p:"Qī dài rì hòu néng jìn yí bù shēn huà hé zuò.", j:"今後さらに協力を深められることを期待しています。"},
+  {c:"締め・今後", h:"之后我会再以邮件与您联系。", p:"Zhī hòu wǒ huì zài yǐ yóu jiàn yǔ nín lián xì.", j:"後ほど改めてメールでご連絡いたします。"},
+  {c:"締め・今後", h:"若有机会，也欢迎您来日本参访。", p:"Ruò yǒu jī huì, yě huān yíng nín lái Rìběn cān fǎng.", j:"機会があれば、ぜひ日本にも視察にいらしてください。"},
+  {c:"締め・今後", h:"非常感谢您宝贵的时间。", p:"Fēi cháng gǎn xiè nín bǎo guì de shí jiān.", j:"貴重なお時間を本当にありがとうございました。"},
+  {c:"締め・今後", h:"后会有期，再见！", p:"Hòu huì yǒu qī, zài jiàn!", j:"またお会いしましょう、さようなら！"},
+];
+
+/* ====================== ROLEPLAY SCENES ====================== */
+const SCENES = [
+  {
+    title:"① 工場での初対面・自己紹介",
+    sub:"受付で中国側の担当者に出迎えられる場面",
+    steps:[
+      {host:{h:"您好，欢迎光临！您就是日本来的野村先生吧？", p:"Nín hǎo, huān yíng guāng lín! Nín jiù shì Rìběn lái de Yěcūn xiān shēng ba?", j:"こんにちは、ようこそ！日本からお越しの野村さんですね？"},
+       q:"あいさつを返して自己紹介しましょう",
+       choices:[
+         {h:"您好，初次见面，请多多指教。", p:"Nín hǎo, chū cì jiàn miàn, qǐng duō duō zhǐ jiào.", j:"こんにちは、はじめまして、よろしくお願いします。", ok:true},
+         {h:"再见，后会有期。", p:"Zài jiàn, hòu huì yǒu qī.", j:"さようなら、また会いましょう。", ok:false},
+       ]},
+      {host:{h:"很高兴认识您！这是我的名片。", p:"Hěn gāo xìng rèn shi nín! Zhè shì wǒ de míng piàn.", j:"お会いできて嬉しいです！こちら私の名刺です。"},
+       q:"名刺を渡しながら",
+       choices:[
+         {h:"谢谢，这是我的名片。我是 Alliance for the Blue 的代表。", p:"Xiè xie, zhè shì wǒ de míng piàn. Wǒ shì Alliance for the Blue de dài biǎo.", j:"ありがとうございます。私の名刺です。Alliance for the Blueの代表です。", ok:true},
+         {h:"请问洗手间在哪里？", p:"Qǐng wèn xǐ shǒu jiān zài nǎ lǐ?", j:"お手洗いはどこですか？", ok:false},
+       ]},
+      {host:{h:"Alliance for the Blue？听起来很有意思，请多介绍一下。", p:"Alliance for the Blue? Tīng qǐ lái hěn yǒu yì si, qǐng duō jiè shào yí xià.", j:"Alliance for the Blue？面白そうですね、もう少し教えてください。"},
+       q:"団体を簡単に紹介",
+       choices:[
+         {h:"我们是一般社团法人，致力于保护海洋环境。", p:"Wǒ men shì yì bān shè tuán fǎ rén, zhì lì yú bǎo hù hǎi yáng huán jìng.", j:"私たちは一般社団法人で、海洋環境の保護に取り組んでいます。", ok:true},
+         {h:"我今天很累。", p:"Wǒ jīn tiān hěn lèi.", j:"今日はとても疲れました。", ok:false},
+       ]},
+    ]
+  },
+  {
+    title:"② Alliance for the Blue の活動を紹介",
+    sub:"会議室で活動内容を説明する場面",
+    steps:[
+      {host:{h:"那么，你们具体在做什么样的活动呢？", p:"Nà me, nǐ men jù tǐ zài zuò shén me yàng de huó dòng ne?", j:"では、具体的にどんな活動をされているのですか？"},
+       q:"目標を説明",
+       choices:[
+         {h:"我们的目标是减少海洋塑料垃圾。", p:"Wǒ men de mù biāo shì jiǎn shǎo hǎi yáng sù liào lā jī.", j:"私たちの目標は海洋プラスチックごみを減らすことです。", ok:true},
+         {h:"我们在卖蔬菜。", p:"Wǒ men zài mài shū cài.", j:"私たちは野菜を売っています。", ok:false},
+       ]},
+      {host:{h:"这是很重要的议题。你们怎么推动呢？", p:"Zhè shì hěn zhòng yào de yì tí. Nǐ men zěn me tuī dòng ne?", j:"とても重要なテーマですね。どのように進めているのですか？"},
+       q:"進め方を説明",
+       choices:[
+         {h:"我们与企业携手合作，也推动循环经济。", p:"Wǒ men yǔ qǐ yè xié shǒu hé zuò, yě tuī dòng xún huán jīng jì.", j:"企業と連携し、循環型経済も推進しています。", ok:true},
+         {h:"我们什么都不做。", p:"Wǒ men shén me dōu bú zuò.", j:"私たちは何もしていません。", ok:false},
+       ]},
+      {host:{h:"原来如此！这对地球的未来很有意义。", p:"Yuán lái rú cǐ! Zhè duì dì qiú de wèi lái hěn yǒu yì yì.", j:"なるほど！地球の未来にとても意義がありますね。"},
+       q:"同意して締める",
+       choices:[
+         {h:"是的，这对可持续发展非常重要。", p:"Shì de, zhè duì kě chí xù fā zhǎn fēi cháng zhòng yào.", j:"はい、これは持続可能な発展にとても重要です。", ok:true},
+         {h:"我不知道。", p:"Wǒ bù zhī dào.", j:"分かりません。", ok:false},
+       ]},
+    ]
+  },
+  {
+    title:"③ 工場見学・質問する",
+    sub:"製造ラインを案内してもらう場面",
+    steps:[
+      {host:{h:"这边就是我们的生产线，请看。", p:"Zhè biān jiù shì wǒ men de shēng chǎn xiàn, qǐng kàn.", j:"こちらが私たちの生産ラインです、どうぞご覧ください。"},
+       q:"工程について質問",
+       choices:[
+         {h:"请问，这个流程是怎么运作的？", p:"Qǐng wèn, zhè ge liú chéng shì zěn me yùn zuò de?", j:"この工程はどのように動いているのですか？", ok:true},
+         {h:"我要回家了。", p:"Wǒ yào huí jiā le.", j:"もう帰ります。", ok:false},
+       ]},
+      {host:{h:"我们从回收的塑料制造新的产品。", p:"Wǒ men cóng huí shōu de sù liào zhì zào xīn de chǎn pǐn.", j:"回収したプラスチックから新しい製品を作っています。"},
+       q:"理解と称賛を伝える",
+       choices:[
+         {h:"原来如此，我明白了。真令人佩服！", p:"Yuán lái rú cǐ, wǒ míng bai le. Zhēn lìng rén pèi fú!", j:"なるほど、分かりました。本当に感心します！", ok:true},
+         {h:"这个我看不懂。", p:"Zhè ge wǒ kàn bù dǒng.", j:"これは見ても分かりません。", ok:false},
+       ]},
+      {host:{h:"谢谢您的参观，希望对您有帮助。", p:"Xiè xie nín de cān guān, xī wàng duì nín yǒu bāng zhù.", j:"ご見学ありがとうございました、お役に立てれば幸いです。"},
+       q:"お礼を伝える",
+       choices:[
+         {h:"今天谢谢您的接待，我学到很多。", p:"Jīn tiān xiè xie nín de jiē dài, wǒ xué dào hěn duō.", j:"本日はお迎えいただき、多くを学びました。", ok:true},
+         {h:"没什么特别的。", p:"Méi shén me tè bié de.", j:"特に何もありませんでした。", ok:false},
+       ]},
+    ]
+  },
+  {
+    title:"④ お別れ・今後の協力",
+    sub:"訪問を終えて見送られる場面",
+    steps:[
+      {host:{h:"今天的交流非常愉快，谢谢您远道而来。", p:"Jīn tiān de jiāo liú fēi cháng yú kuài, xiè xie nín yuǎn dào ér lái.", j:"今日の交流はとても楽しかったです、遠路ありがとうございました。"},
+       q:"今後への期待を伝える",
+       choices:[
+         {h:"希望未来能有合作的机会。", p:"Xī wàng wèi lái néng yǒu hé zuò de jī huì.", j:"今後ぜひ協力の機会があればと思います。", ok:true},
+         {h:"我们不会再见面了。", p:"Wǒ men bú huì zài jiàn miàn le.", j:"もう二度と会いません。", ok:false},
+       ]},
+      {host:{h:"当然！我们也很期待。", p:"Dāng rán! Wǒ men yě hěn qī dài.", j:"もちろんです！私たちも楽しみにしています。"},
+       q:"感謝を伝える",
+       choices:[
+         {h:"非常感谢您宝贵的时间。", p:"Fēi cháng gǎn xiè nín bǎo guì de shí jiān.", j:"貴重なお時間を本当にありがとうございました。", ok:true},
+         {h:"时间到了，快点。", p:"Shí jiān dào le, kuài diǎn.", j:"時間です、早く。", ok:false},
+       ]},
+      {host:{h:"路上小心，后会有期！", p:"Lù shàng xiǎo xīn, hòu huì yǒu qī!", j:"道中お気をつけて、またお会いしましょう！"},
+       q:"最後のあいさつ",
+       choices:[
+         {h:"后会有期，再见！", p:"Hòu huì yǒu qī, zài jiàn!", j:"またお会いしましょう、さようなら！", ok:true},
+         {h:"我还不想走。", p:"Wǒ hái bù xiǎng zǒu.", j:"まだ帰りたくないです。", ok:false},
+       ]},
+    ]
+  },
+];
+
+/* ====================== SPEECH ====================== */
+let zhVoice = null, jaVoice = null;
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  // prefer Mainland China (zh-CN), then any Chinese
+  zhVoice = vs.find(v=>/zh[-_]CN/i.test(v.lang))
+         || vs.find(v=>/zh[-_]HK/i.test(v.lang))
+         || vs.find(v=>/zh[-_]TW/i.test(v.lang))
+         || vs.find(v=>/^zh/i.test(v.lang))
+         || vs.find(v=>/Chinese|中文|普通话|國語/i.test(v.name))
+         || null;
+  // 日本語の音声（中国語→日本語ブロックの読み上げ用）
+  jaVoice = vs.find(v=>/ja[-_]JP/i.test(v.lang))
+         || vs.find(v=>/^ja/i.test(v.lang))
+         || vs.find(v=>/Japanese|日本/i.test(v.name))
+         || null;
+  const warn = document.getElementById('voicewarn');
+  if(!('speechSynthesis' in window)){
+    warn.style.display='block';
+    warn.textContent='⚠ お使いのブラウザは音声合成に対応していません。Chrome / Edge / Safari をお試しください。';
+  } else if(!zhVoice && vs.length){
+    warn.style.display='block';
+    warn.innerHTML='⚠ 端末に中国語(中国・普通話)の音声が見つかりませんでした。OSの設定で中国語(中国／簡体字)の音声を追加すると、より自然に再生されます。<br>※その間も標準音声で再生を試みます。';
+  } else {
+    warn.style.display='none';
+  }
+}
+if('speechSynthesis' in window){
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+let rate = 0.85;
+let _utterRefs = [];   // ガベージコレクション防止のため発話オブジェクトの参照を保持
+// opts.queue が true のときは cancel せず、前の発話の後ろに「予約再生」する
+function speak(text, btn, opts){
+  opts = opts || {};
+  if(!('speechSynthesis' in window)) return;
+  if(!opts.queue) speechSynthesis.cancel();   // 通常は割り込み再生／queue時は順番待ち
+  const u = new SpeechSynthesisUtterance(text);
+  // ← 参照を保持し続けることで、再生途中にGCで消えて切れるのを防ぐ
+  _utterRefs.push(u);
+  if(_utterRefs.length > 10) _utterRefs.shift();
+  if(opts.lang === 'ja'){           // 日本語読み上げ（中国語→日本語ブロック用）。既定は従来どおり中国語。
+    u.lang = (jaVoice && jaVoice.lang) || 'ja-JP';
+    if(jaVoice) u.voice = jaVoice;
+  } else {
+    u.lang = (zhVoice && zhVoice.lang) || 'zh-CN';
+    if(zhVoice) u.voice = zhVoice;
+  }
+  u.rate = rate;
+  u.pitch = 1.0;
+  if(btn){
+    u.onstart = ()=>btn.classList.add('speaking');
+    u.onend = ()=>btn.classList.remove('speaking');
+    u.onerror = ()=>btn.classList.remove('speaking');
+  }
+  speechSynthesis.speak(u);
+}
+
+/* ====================== RENDER LIST ====================== */
+function renderList(){
+  const wrap = document.getElementById('phraseList');
+  let html = '';
+  let lastCat = '';
+  PHRASES.forEach((it,i)=>{
+    if(it.c !== lastCat){ html += `<div class="cat">${it.c}</div>`; lastCat = it.c; }
+    html += `
+      <div class="card" data-h="${encodeURIComponent(it.h)}">
+        <div class="num">${i+1}</div>
+        <div class="body">
+          <div class="hanzi">${it.h}</div>
+          <div class="pinyin">${it.p}</div>
+          <div class="jp">${it.j}</div>
+        </div>
+        <button class="play" title="発音を聞く">🔊</button>
+      </div>`;
+  });
+  wrap.innerHTML = html;
+  wrap.querySelectorAll('.card').forEach(card=>{
+    const txt = decodeURIComponent(card.dataset.h);
+    const btn = card.querySelector('.play');
+    card.addEventListener('click', ()=>speak(txt, btn));
+  });
+}
+
+/* ====================== TABS ====================== */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+    speechSynthesis.cancel();
+  });
+});
+
+/* rate slider */
+const rateEl = document.getElementById('rate');
+const rateVal = document.getElementById('rateVal');
+rateEl.addEventListener('input', ()=>{ rate = parseFloat(rateEl.value); rateVal.textContent = rate.toFixed(2)+'x'; });
+
+/* ====================== ROLEPLAY ====================== */
+const scenePick = document.getElementById('scenePick');
+const sceneSelect = document.getElementById('sceneSelect');
+const sceneRun = document.getElementById('sceneRun');
+const chat = document.getElementById('chat');
+const controls = document.getElementById('controls');
+let curScene = null, curStep = 0;
+
+SCENES.forEach((s,i)=>{
+  const b = document.createElement('button');
+  b.className='scene-btn';
+  b.innerHTML = `${s.title}<small>${s.sub}</small>`;
+  b.addEventListener('click', ()=>startScene(i));
+  scenePick.appendChild(b);
+});
+
+function speakBubble(text){ speak(text, null); }
+
+function bubbleHTML(role, m){
+  const av = role==='host' ? '<div class="avatar av-host">🧑‍🏭</div>' : '<div class="avatar av-me">🙂</div>';
+  return `<div class="bubble ${role==='host'?'host':'me'}">
+      ${av}
+      <div class="msg">
+        <div style="font-size:16px;font-weight:600;">${m.h}</div>
+        <div class="mp">${m.p}</div>
+        <div class="mj">${m.j}</div>
+        <span class="spk" data-say="${encodeURIComponent(m.h)}">🔊</span>
+      </div>
+    </div>`;
+}
+
+function startScene(i){
+  curScene = SCENES[i]; curStep = 0;
+  sceneSelect.style.display='none';
+  sceneRun.style.display='block';
+  chat.innerHTML=''; controls.innerHTML='';
+  nextStep();
+}
+
+// chat全体に1つだけクリック処理を委譲する。
+// innerHTML の再構築でDOMが作り直されても、親(chat)のリスナーは生き続けるので確実に動く。
+chat.addEventListener('click', e=>{
+  const spk = e.target.closest('.spk');
+  if(spk){
+    e.stopPropagation();
+    const text = decodeURIComponent(spk.dataset.say || '');
+    if(text) speakBubble(text);
+  }
+});
+function attachSpeakers(){ /* デリゲーションに移行したため不要（呼び出し互換のため空関数） */ }
+
+function nextStep(queueHost){
+  controls.innerHTML='';
+  if(curStep >= curScene.steps.length){
+    chat.innerHTML += `<div class="done">🎉 お見事！この場面を最後まで完了しました。<br>別の場面にも挑戦してみましょう。</div>`;
+    chat.scrollTop = chat.scrollHeight;
+    return;
+  }
+  const step = curScene.steps[curStep];
+  // host speaks
+  chat.innerHTML += bubbleHTML('host', step.host);
+  attachSpeakers();
+  chat.scrollTop = chat.scrollHeight;
+  // queueHost=true なら、直前の「自分の返答」の後ろに予約して順番に再生する
+  speak(step.host.h, null, queueHost ? {queue:true} : null);
+
+  // prompt + choices
+  const q = document.createElement('div');
+  q.className='prompt-q';
+  q.textContent = '▼ '+step.q+' — あなたの返答は？';
+  controls.appendChild(q);
+
+  const shuffled = step.choices.map((c,idx)=>({...c,idx})).sort(()=>Math.random()-0.5);
+  shuffled.forEach(c=>{
+    const btn = document.createElement('button');
+    btn.className='choice';
+    btn.innerHTML = `<div>${c.h}</div><div class="cp">${c.p}</div><div class="cj">${c.j}</div>`;
+    btn.addEventListener('click', ()=>choose(c, btn));
+    controls.appendChild(btn);
+  });
+}
+
+function choose(c, btn){
+  if(c.ok){
+    // 選んだ瞬間に他の選択肢を操作不可にして、二重再生・割り込みを防ぐ
+    controls.querySelectorAll('.choice').forEach(b=>b.disabled=true);
+    chat.innerHTML += bubbleHTML('me', c);
+    attachSpeakers();
+    chat.scrollTop = chat.scrollHeight;
+    curStep++;
+    // ★自分の返答を再生し、その「後ろに」相手の次のセリフを予約再生する（割り込まない）
+    speak(c.h, null);            // 自分の返答（前の相手セリフを止めて再生）
+    nextStep(true);              // 相手の次のセリフはキューに追加 → 自分の返答の後に続けて再生
+  } else {
+    speak(c.h, null);
+    btn.style.borderColor = '#e07a7a';
+    btn.style.background = '#fff0f0';
+    const q = controls.querySelector('.prompt-q');
+    q.style.color = '#c0392b';
+    q.textContent = '✗ この場面では少し不自然です。緑寄りの自然な返答を選んでみましょう。';
+  }
+}
+
+document.getElementById('restartScene').addEventListener('click', ()=>{
+  speechSynthesis.cancel();
+  const idx = SCENES.indexOf(curScene);
+  startScene(idx);
+});
+document.getElementById('backScenes').addEventListener('click', ()=>{
+  speechSynthesis.cancel();
+  sceneRun.style.display='none';
+  sceneSelect.style.display='block';
+});
+
+/* ====================== TRANSLATE ====================== */
+const jaInput = document.getElementById('jaInput');
+const transBtn = document.getElementById('transBtn');
+const transResult = document.getElementById('transResult');
+
+const QUICK_JA = [
+  "トイレはどこですか？",
+  "もう一度お願いします。",
+  "ゆっくり話していただけますか？",
+  "御社の取り組みに感銘を受けました。",
+  "海洋プラスチック問題に一緒に取り組みたいです。",
+  "とても勉強になりました。",
+  "写真を撮ってもいいですか？",
+  "これは何という製品ですか？",
+];
+const quickWrap = document.getElementById('quickJa');
+QUICK_JA.forEach(t=>{
+  const c=document.createElement('button');
+  c.className='qchip'; c.textContent=t;
+  c.addEventListener('click',()=>{ jaInput.value=t; doTranslate(); });
+  quickWrap.appendChild(c);
+});
+
+function toPinyin(hanzi){
+  try{
+    if(window.pinyinPro && typeof window.pinyinPro.pinyin === 'function'){
+      return window.pinyinPro.pinyin(hanzi, {toneType:'symbol'});
+    }
+  }catch(e){}
+  return '';
+}
+
+// 繁体字 → 簡体字（中国大陸）変換。ライブラリ未読込時はそのまま返す。
+let _t2sConverter = null;
+function toSimplified(text){
+  try{
+    if(window.OpenCC && typeof window.OpenCC.Converter === 'function'){
+      if(!_t2sConverter) _t2sConverter = window.OpenCC.Converter({ from:'t', to:'cn' });
+      return _t2sConverter(text);
+    }
+  }catch(e){ console.error('opencc convert error', e); }
+  return text;
+}
+
+// 翻訳API：複数の接続先を順に試し、どれか1つでも通れば翻訳できるようにする
+async function translateJaToZh(text){
+  return await translateVia(text, 'ja', 'zh-CN');
+}
+
+// 汎用翻訳：複数の方式を順に試し、どれか1つでも通れば翻訳できるようにする（双方向対応）
+// 公開サイトからはGoogle裏APIへ直接アクセスするとCORSで弾かれることがあるため、
+// CORS中継(プロキシ)経由やLingva・MyMemoryなど、性質の異なる接続先を併用する。
+async function translateVia(text, sl, tl){
+  const q = encodeURIComponent(text);
+  const gPath = '/translate_a/single?client=gtx&sl='+sl+'&tl='+tl+'&dt=t&q='+q;
+  const gFull = 'https://translate.googleapis.com'+gPath;
+
+  // Google gtx 形式（直接2ホスト＋CORS中継）。応答は data[0] にセグメント配列。
+  const gUrls = [
+    gFull,
+    'https://clients5.google.com'+gPath,
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(gFull),   // CORS中継
+    'https://corsproxy.io/?url='+encodeURIComponent(gFull)             // CORS中継（予備）
+  ];
+  for(const url of gUrls){
+    try{
+      const r = await fetch(url);
+      if(r.ok){
+        const data = await r.json();
+        if(data && data[0]){
+          const out = data[0].map(seg=>seg[0]).join('');
+          if(out.trim()) return {out, zh:out, ja:out, src:'Google翻訳'};
+        }
+      }
+    }catch(e){ console.error('translate fail @', url, e); }
+  }
+
+  // Lingva（CORS対応のGoogle翻訳フロントエンド）
+  try{
+    const code = c => String(c).split('-')[0];   // zh-CN → zh（簡体字）
+    const r = await fetch('https://lingva.ml/api/v1/'+code(sl)+'/'+code(tl)+'/'+q);
+    if(r.ok){
+      const data = await r.json();
+      const out = data && data.translation;
+      if(out && out.trim()) return {out, zh:out, ja:out, src:'Lingva翻訳'};
+    }
+  }catch(e){ console.error('translate fail @lingva', e); }
+
+  // MyMemory（別ドメインの翻訳API）
+  try{
+    const r = await fetch('https://api.mymemory.translated.net/get?q='+q+'&langpair='+sl+'|'+tl);
+    if(r.ok){
+      const data = await r.json();
+      const out = data && data.responseData && data.responseData.translatedText;
+      const status = data && data.responseStatus;
+      if(out && out.trim() && (status===200 || status==='200')) return {out, zh:out, ja:out, src:'MyMemory翻訳'};
+    }
+  }catch(e){ console.error('translate fail @mymemory', e); }
+
+  throw new Error('translate-failed');
+}
+
+async function doTranslate(){
+  const text = jaInput.value.trim();
+  if(!text){ jaInput.focus(); return; }
+  speechSynthesis.cancel();
+  transBtn.disabled = true;
+  transResult.innerHTML = '<div class="loadingmsg">翻訳中… ⏳</div>';
+  try{
+    let {zh, src} = await translateJaToZh(text);
+    zh = toSimplified(zh);   // 念のため簡体字へ正規化
+    const py = toPinyin(zh);
+    transResult.innerHTML = `
+      <div class="resultcard">
+        <div class="r-hanzi" id="rHanzi">${zh}</div>
+        <div class="r-pinyin">${py || '（ピンインを生成できませんでした）'}</div>
+        <div class="r-foot">
+          <span class="r-src">日本語：${text}　／　${src}（中国語・簡体字）</span>
+          <button class="play" id="rPlay" title="発音を聞く">🔊</button>
+        </div>
+      </div>`;
+    const playBtn = document.getElementById('rPlay');
+    playBtn.addEventListener('click', ()=>speak(zh, playBtn));
+    speak(zh, playBtn); // 翻訳直後に自動再生
+  }catch(e){
+    transResult.innerHTML = '<div class="errmsg">⚠ 翻訳に失敗しました。インターネット接続をご確認のうえ、もう一度お試しください。<br>（社内ネットワークで翻訳サイトへの接続が制限されている場合があります）</div>';
+  }finally{
+    transBtn.disabled = false;
+  }
+}
+
+/* ---- 日本語の音声入力（Web Speech Recognition） ---- */
+const micBtn = document.getElementById('micBtn');
+const micStatus = document.getElementById('micStatus');
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null, recording = false, stopRequested = false;
+
+function setMicStatus(msg, isErr){
+  micStatus.textContent = msg || '';
+  micStatus.classList.toggle('err', !!isErr);
+}
+
+if(!SR){
+  micBtn.disabled = true;
+  micBtn.style.opacity = .5;
+  micBtn.title = 'このブラウザは音声入力に対応していません';
+  setMicStatus('※音声入力は Chrome / Edge でご利用ください。');
+} else if(!window.isSecureContext){
+  // HTTPS でない（file:// やHTTP）と、スマホでは特にマイクがブロックされる
+  setMicStatus('⚠ 音声入力には「https://」での接続が必要です。現在は安全な接続ではないため、スマホではマイクが使えません。（PCのfile://では動く場合があります）', true);
+  micBtn.addEventListener('click', ()=>{
+    if(recording){ stopRecog(); return; }
+    startRecog();
+  });
+} else {
+  micBtn.addEventListener('click', ()=>{
+    if(recording){ stopRecog(); return; }
+    startRecog();
+  });
+}
+
+async function startRecog(){
+  // ① まずマイクが本当に使えるかを明示的に確認し、原因を具体的に表示する
+  if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    setMicStatus('マイクを確認中…');
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      stream.getTracks().forEach(t=>t.stop());   // 確認できたら解放
+    }catch(err){
+      if(err.name==='NotAllowedError' || err.name==='SecurityError'){
+        setMicStatus('マイクが「ブロック」されています。アドレスバー左の🔒（またはカメラ/マイク）アイコン→サイトの設定→マイクを「許可」に変更し、ページを再読み込みしてください。', true);
+      } else if(err.name==='NotFoundError' || err.name==='DevicesNotFoundError'){
+        setMicStatus('マイクが見つかりません。マイクが接続・有効になっているか、Windowsの「設定→プライバシー→マイク」で許可されているかご確認ください。', true);
+      } else if(err.name==='NotReadableError' || err.name==='TrackStartError'){
+        setMicStatus('マイクが他のアプリに使用中です。Zoom等のアプリを「完全に終了」してから、もう一度お試しください。', true);
+      } else {
+        setMicStatus('マイクを利用できません（'+err.name+'）。', true);
+      }
+      console.error('getUserMedia error:', err);
+      return;
+    }
+  }
+  // ② 音声認識を開始
+  try{
+    speechSynthesis.cancel();              // 再生中なら止めてから録音
+    recog = new SR();
+    recog.lang = 'ja-JP';
+    // ★スマホ対策：continuous=true は Android で確定語を重複させるため false にする。
+    //   1発話ごとに区切れるが、onend で自動再開して聞き取りを継続する。
+    recog.interimResults = false;          // 確定結果のみ使う（途中経過の重複を防ぐ）
+    recog.continuous = false;
+    recog.maxAlternatives = 1;
+    stopRequested = false;
+    let committed = '';      // これまでに確定したテキスト（再開をまたいで保持）
+    // 無音がこの時間続いたら録音を終了して翻訳（会話途中の短い間では翻訳しない）
+    const SILENCE_MS = 2500;
+    let silenceTimer = null;
+    const resetSilence = ()=>{
+      if(silenceTimer) clearTimeout(silenceTimer);
+      silenceTimer = setTimeout(()=>{ stopRequested = true; try{ recog.stop(); }catch(e){} }, SILENCE_MS);
+    };
+
+    recog.onstart = ()=>{
+      recording = true;
+      micBtn.classList.add('recording');
+      micBtn.textContent = '🔴 録音中…（タップで停止）';
+      setMicStatus('日本語で話しかけてください。（話し終えてしばらくすると自動で翻訳します）');
+    };
+    recog.onresult = (e)=>{
+      // 確定した分だけを committed に1回だけ追加（重複しない）
+      for(let i=e.resultIndex; i<e.results.length; i++){
+        if(e.results[i].isFinal) committed += e.results[i][0].transcript;
+      }
+      jaInput.value = committed.trim();
+      resetSilence();                       // 認識が来るたびタイマーをリセット（区切らない）
+    };
+    recog.onerror = (e)=>{
+      stopRequested = true;                  // エラー時は再開せず終了
+      if(silenceTimer) clearTimeout(silenceTimer);
+      console.error('SpeechRecognition error:', e.error);
+      if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){
+        setMicStatus('マイクが使えません。Androidの場合は ①設定→アプリ→Chrome→権限→マイクを許可 ②サイトのマイク許可 の両方をご確認ください。', true);
+      } else if(e.error === 'no-speech'){
+        setMicStatus('音声を検出できませんでした。マイクに近づいて、もう一度お試しください。', true);
+      } else if(e.error === 'network'){
+        setMicStatus('ネットワークエラーです。音声認識にはインターネット接続が必要です。', true);
+      } else if(e.error === 'audio-capture'){
+        setMicStatus('マイクが見つかりません。他のアプリがマイクを使用していないかご確認ください。', true);
+      } else {
+        setMicStatus('音声入力でエラーが発生しました（'+e.error+'）。', true);
+      }
+    };
+    recog.onend = ()=>{
+      // 停止要求がなければ、聞き取りを継続するため自動で再開（continuous=false の区切りを埋める）
+      if(!stopRequested && recording){
+        try{ recog.start(); return; }catch(e){}
+      }
+      if(silenceTimer) clearTimeout(silenceTimer);
+      recording = false;
+      micBtn.classList.remove('recording');
+      micBtn.textContent = '🎤 音声入力';
+      const text = jaInput.value.trim();
+      if(text){
+        setMicStatus('「'+text+'」を翻訳します…');
+        doTranslate();                     // 認識できたら自動で翻訳
+      } else {
+        setMicStatus('');
+      }
+    };
+    recog.start();
+  }catch(err){
+    setMicStatus('音声入力を開始できませんでした。', true);
+    recording = false;
+    micBtn.classList.remove('recording');
+    micBtn.textContent = '🎤 音声入力';
+  }
+}
+
+function stopRecog(){ stopRequested = true; if(recog){ try{ recog.stop(); }catch(e){} } }
+
+transBtn.addEventListener('click', doTranslate);
+document.getElementById('transClear').addEventListener('click', ()=>{
+  jaInput.value=''; transResult.innerHTML=''; jaInput.focus(); speechSynthesis.cancel();
+  if(typeof setMicStatus === 'function') setMicStatus('');
+});
+// Ctrl/Cmd + Enter で翻訳
+jaInput.addEventListener('keydown', e=>{
+  if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ doTranslate(); }
+});
+
+/* ====================== 中国語 → 日本語（独立ブロック） ====================== */
+(function(){
+  const zhInput = document.getElementById('zhInput');
+  const transBtnZh = document.getElementById('transBtnZh');
+  const transResultZh = document.getElementById('transResultZh');
+  const micBtnZh = document.getElementById('micBtnZh');
+  const micStatusZh = document.getElementById('micStatusZh');
+  const quickWrapZh = document.getElementById('quickZh');
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"]/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  }
+  function setStatusZh(msg, isErr){
+    micStatusZh.textContent = msg || '';
+    micStatusZh.classList.toggle('err', !!isErr);
+  }
+
+  // よく聞く中国語フレーズ
+  const QUICK_ZH = [
+    "您好，欢迎光临！",
+    "请问您找哪位？",
+    "请这边走。",
+    "需要喝点什么吗？",
+    "请问还有什么问题吗？",
+    "谢谢您今天的来访。",
+    "这个多少钱？",
+    "路上小心，后会有期！",
+  ];
+  QUICK_ZH.forEach(t=>{
+    const c=document.createElement('button');
+    c.className='qchip'; c.textContent=t;
+    c.addEventListener('click',()=>{ zhInput.value=t; doTranslateZh(); });
+    quickWrapZh.appendChild(c);
+  });
+
+  // 翻訳API（中国語→日本語）：共通の複数ホストフォールバックを利用
+  async function translateZhToJa(text){
+    const r = await translateVia(text, 'zh-CN', 'ja');
+    return {ja: r.out, src: r.src};
+  }
+
+  async function doTranslateZh(){
+    const text = zhInput.value.trim();
+    if(!text){ zhInput.focus(); return; }
+    speechSynthesis.cancel();
+    transBtnZh.disabled = true;
+    transResultZh.innerHTML = '<div class="loadingmsg">翻訳中… ⏳</div>';
+    try{
+      const {ja, src} = await translateZhToJa(text);
+      const py = toPinyin(text);   // 入力中国語のピンイン（参考）
+      transResultZh.innerHTML =
+        '<div class="resultcard">'
+        + '<div class="r-hanzi">'+escapeHtml(ja)+'</div>'
+        + '<div class="r-pinyin">原文：'+escapeHtml(text)+(py ? '（'+py+'）' : '')+'</div>'
+        + '<div class="r-foot"><span class="r-src">'+src+'（日本語訳）</span>'
+        + '<button class="play" id="rPlayZh" title="日本語を聞く">🔊</button></div>'
+        + '</div>';
+      const playBtn = document.getElementById('rPlayZh');
+      playBtn.addEventListener('click', ()=>speak(ja, playBtn, {lang:'ja'}));
+      speak(ja, playBtn, {lang:'ja'});   // 日本語で発音
+    }catch(e){
+      transResultZh.innerHTML = '<div class="errmsg">⚠ 翻訳に失敗しました。インターネット接続をご確認のうえ、もう一度お試しください。</div>';
+    }finally{
+      transBtnZh.disabled = false;
+    }
+  }
+
+  transBtnZh.addEventListener('click', doTranslateZh);
+  document.getElementById('transClearZh').addEventListener('click', ()=>{
+    zhInput.value=''; transResultZh.innerHTML=''; zhInput.focus(); speechSynthesis.cancel(); setStatusZh('');
+  });
+  zhInput.addEventListener('keydown', e=>{
+    if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ doTranslateZh(); }
+  });
+
+  /* ---- 中国語の音声入力（このブロック専用・独立インスタンス） ---- */
+  const SRz = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recogZh = null, recordingZh = false, stopRequestedZh = false;
+
+  if(!SRz){
+    micBtnZh.disabled = true; micBtnZh.style.opacity = .5;
+    micBtnZh.title = 'このブラウザは音声入力に対応していません';
+    setStatusZh('※音声入力は Chrome / Edge でご利用ください。');
+  } else {
+    if(!window.isSecureContext){
+      setStatusZh('⚠ 音声入力には「https://」での接続が必要です（スマホでは特に必須）。', true);
+    }
+    micBtnZh.addEventListener('click', ()=>{
+      if(recordingZh){ stopRequestedZh = true; if(recogZh){ try{ recogZh.stop(); }catch(e){} } return; }
+      startRecogZh();
+    });
+  }
+
+  async function startRecogZh(){
+    if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+      setStatusZh('マイクを確認中…');
+      try{
+        const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+        stream.getTracks().forEach(t=>t.stop());
+      }catch(err){
+        if(err.name==='NotAllowedError' || err.name==='SecurityError'){
+          setStatusZh('マイクが「ブロック」されています。アドレスバーのアイコンからマイクを「許可」にして再読み込みしてください。', true);
+        }else if(err.name==='NotFoundError' || err.name==='DevicesNotFoundError'){
+          setStatusZh('マイクが見つかりません。接続・OSの権限をご確認ください。', true);
+        }else if(err.name==='NotReadableError' || err.name==='TrackStartError'){
+          setStatusZh('マイクが他のアプリに使用中です。Zoom等を完全に終了してお試しください。', true);
+        }else{
+          setStatusZh('マイクを利用できません（'+err.name+'）。', true);
+        }
+        console.error('getUserMedia error(zh):', err);
+        return;
+      }
+    }
+    try{
+      speechSynthesis.cancel();
+      recogZh = new SRz();
+      recogZh.lang = 'zh-CN';        // 中国語（普通話）を認識
+      // ★スマホ対策：continuous=true は Android で確定語を重複させるため false にする
+      recogZh.interimResults = false;     // 確定結果のみ使う（途中経過の重複を防ぐ）
+      recogZh.continuous = false;
+      recogZh.maxAlternatives = 1;
+      stopRequestedZh = false;
+      let committed = '';      // これまでに確定したテキスト（再開をまたいで保持）
+      // 無音がこの時間続いたら録音を終了して翻訳
+      const SILENCE_MS = 2500;
+      let silenceTimer = null;
+      const resetSilence = ()=>{
+        if(silenceTimer) clearTimeout(silenceTimer);
+        silenceTimer = setTimeout(()=>{ stopRequestedZh = true; try{ recogZh.stop(); }catch(e){} }, SILENCE_MS);
+      };
+      recogZh.onstart = ()=>{
+        recordingZh = true;
+        micBtnZh.classList.add('recording');
+        micBtnZh.textContent = '🔴 録音中…（タップで停止）';
+        setStatusZh('中国語（普通話）で話しかけてください。（話し終えてしばらくすると自動で翻訳します）');
+      };
+      recogZh.onresult = (e)=>{
+        // 確定した分だけを committed に1回だけ追加（重複しない）
+        // ★万一繁体字で返ってきた場合に備え、簡体字（中国大陸）へ変換して取り込む
+        for(let i=e.resultIndex; i<e.results.length; i++){
+          if(e.results[i].isFinal) committed += toSimplified(e.results[i][0].transcript);
+        }
+        zhInput.value = committed.trim();
+        resetSilence();
+      };
+      recogZh.onerror = (e)=>{
+        stopRequestedZh = true;            // エラー時は再開せず終了
+        if(silenceTimer) clearTimeout(silenceTimer);
+        console.error('SpeechRecognition error(zh):', e.error);
+        if(e.error==='not-allowed' || e.error==='service-not-allowed'){
+          setStatusZh('マイクが使えません。OS／ブラウザのマイク許可をご確認ください。', true);
+        }else if(e.error==='no-speech'){
+          setStatusZh('音声を検出できませんでした。もう一度お試しください。', true);
+        }else if(e.error==='network'){
+          setStatusZh('ネットワークエラーです。音声認識にはインターネット接続が必要です。', true);
+        }else if(e.error==='audio-capture'){
+          setStatusZh('マイクが見つかりません。他アプリの使用状況をご確認ください。', true);
+        }else{
+          setStatusZh('音声入力でエラーが発生しました（'+e.error+'）。', true);
+        }
+      };
+      recogZh.onend = ()=>{
+        // 停止要求がなければ、聞き取りを継続するため自動で再開
+        if(!stopRequestedZh && recordingZh){
+          try{ recogZh.start(); return; }catch(e){}
+        }
+        if(silenceTimer) clearTimeout(silenceTimer);
+        recordingZh = false;
+        micBtnZh.classList.remove('recording');
+        micBtnZh.textContent = '🎤 音声入力（中国語）';
+        const text = zhInput.value.trim();
+        if(text){ setStatusZh('「'+text+'」を翻訳します…'); doTranslateZh(); }
+        else { setStatusZh(''); }
+      };
+      recogZh.start();
+    }catch(err){
+      setStatusZh('音声入力を開始できませんでした。', true);
+      recordingZh = false;
+      micBtnZh.classList.remove('recording');
+      micBtnZh.textContent = '🎤 音声入力（中国語）';
+    }
+  }
+})();
+
+renderList();
+</script>
+</body>
+</html>
